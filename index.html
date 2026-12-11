@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="战术靶场：一个基于 HTML5 Canvas 的轻量级 FPS 反应与命中率训练小游戏。">
+  <title>战术靶场 | Tactical Aim Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="战术靶场首页">
+        <span class="brand-mark">＋</span>
+        <span>TACTICAL<span class="brand-muted"> / RANGE</span></span>
+      </a>
+      <span class="status"><i></i> 训练系统在线</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">FIELD TRAINING MODULE / 001</p>
+      <h1>战术<span>靶场</span></h1>
+      <p class="subtitle">30 秒反应训练 · 命中率评估 · 连击挑战</p>
+    </section>
+
+    <section class="dashboard" aria-label="训练数据">
+      <article class="stat"><span>剩余时间</span><strong id="time">30.0<span>s</span></strong></article>
+      <article class="stat"><span>命中数</span><strong id="hits">0</strong></article>
+      <article class="stat"><span>命中率</span><strong id="accuracy">—</strong></article>
+      <article class="stat"><span>最高连击</span><strong id="bestCombo">0</strong></article>
+    </section>
+
+    <section class="range-card">
+      <div class="range-heading">
+        <div>
+          <p class="eyebrow">LIVE SIMULATION</p>
+          <h2>标准反应训练</h2>
+        </div>
+        <span class="round-tag">ROUND <b id="round">01</b></span>
+      </div>
+      <div class="range-wrap">
+        <canvas id="range" width="900" height="460" aria-label="点击出现的靶标进行训练"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-panel">
+            <span class="overlay-icon">◎</span>
+            <h3 id="overlayTitle">准备开始训练？</h3>
+            <p id="overlayText">在 30 秒内尽可能准确地命中目标。目标会随机出现，连续命中可获得连击加成。</p>
+            <button id="startBtn" class="primary-btn">开始训练 <span>→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="range-footer">
+        <span><kbd>鼠标</kbd> 点击目标</span>
+        <span><kbd>R</kbd> 重新开始</span>
+        <span><kbd>ESC</kbd> 暂停 / 继续</span>
+        <span class="hint">误击会中断连击</span>
+      </div>
+    </section>
+
+    <section class="result-grid">
+      <article class="result-card">
+        <span class="eyebrow">CURRENT SESSION</span>
+        <div class="result-value" id="score">0000</div>
+        <span class="result-label">本局得分</span>
+      </article>
+      <article class="result-card">
+        <span class="eyebrow">PERSONAL RECORD</span>
+        <div class="result-value" id="highScore">0000</div>
+        <span class="result-label">个人最佳</span>
+      </article>
+      <article class="result-card">
+        <span class="eyebrow">COMBO MULTIPLIER</span>
+        <div class="result-value" id="combo">×1</div>
+        <span class="result-label">当前连击倍率</span>
+      </article>
+    </section>
+
+    <footer>
+      <span>TACTICAL RANGE // TRAINING BUILD 1.0</span>
+      <span>Built with HTML5 Canvas & Vanilla JavaScript</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
